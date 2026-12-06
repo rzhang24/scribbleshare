@@ -68,3 +68,51 @@ canvas { display: block; width: 100vw; height: 100vh; background: #ffffff; curso
     }
 }
 
+
+.userCountIcon {
+    background-color: #007bff;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+/* traffic Notifications */
+#traffic-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none; 
+}
+
+.traffic {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    animation: fadeOut 3s forwards;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 0; transform: translateY(10px); }
+    10% { opacity: 1; transform: translateY(0); }
+    80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+
+.cursor-name {
+    color: black;
+    font-size: 12px;
+    position: absolute;
+    top: 10px; /* Pushes the name slightly below the actual cursor point */
+    left: 10px;
+    white-space: nowrap;
+}
