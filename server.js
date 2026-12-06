@@ -7,8 +7,17 @@ app.use(express.static('public'));
 
 // Create an object to store drawing history for each room
 const roomHistories = {};
+// Similarly create an object to store usernames for each room
+const users = {}; 
 
 io.on('connection', (socket) => {
+    // Store username in socket object, and broadcast user join,leave, and track user count 
+    socket.on('userJoin', (name) => {
+        users[socket.id] = name || 'Anonymous';
+        io.emit('countUpdate', io.engine.clientsCount); // Fixed: changed 'o.emit' to 'io.emit'
+        socket.broadcast.emit('traffic', `${users[socket.id]} joined the canvas`);
+    });
+
     socket.on('join-room', (roomId) => {
         socket.join(roomId);
         
@@ -28,12 +37,22 @@ io.on('connection', (socket) => {
         });
 
         socket.on('mouse-move', (data) => {
-            socket.to(roomId).emit('mouse-move', { id: socket.id, x: data.x, y: data.y });
+            socket.to(roomId).emit('mouse-move', { id: socket.id, x: data.x, y: data.y, name: users[socket.id]});
         });
 
         socket.on('disconnect', () => {
+            // Remove the user from the users object and notify others
+            const name = users[socket.id];
+            if (name) {
+                delete users[socket.id];
+                io.emit('countUpdate', io.engine.clientsCount);
+                io.emit('traffic', `${name} left the canvas`);
+            }
+
             io.to(roomId).emit('user-disconnected', socket.id);
         });
+
+
     socket.on('clear-canvas', () => {
             if (roomHistories[roomId]) {
             roomHistories[roomId] = []; // Clear stored history memory for this room

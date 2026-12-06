@@ -11,6 +11,29 @@ if (!roomId) {
 }
 socket.emit('join-room', roomId);
 
+// Prompt for username and send it to the server
+const myName = prompt("Welcome to ScribbleShare! Enter your name:") || "Anonymous";
+socket.emit('userJoin', myName);
+socket.on('countUpdate', (count) => {
+    const userCountIcon = document.getElementById('userCount');
+    userCountIcon.innerText = `${count} User${count !== 1 ? 's' : ''}`;
+});
+// Display name on join and traffic events
+socket.on('traffic', (message) => {
+    const trafficContainer = document.getElementById('traffic-container');
+    const traffic = document.createElement('div');
+    traffic.className = 'traffic';
+    traffic.innerText = message;
+    
+    trafficContainer.appendChild(traffic);
+    
+    setTimeout(() => {
+        traffic.remove();
+    }, 3000);
+});
+
+
+
 function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -82,7 +105,17 @@ socket.on('mouse-move', (data) => {
         cursor = document.createElement('div');
         cursor.id = `cursor-${data.id}`;
         cursor.className = 'remote-cursor';
+        // Add a name tag to the cursor
+        const nameTag = document.createElement('div');
+        nameTag.className = 'cursor-name';
+        nameTag.innerText = data.name;
+        cursor.appendChild(nameTag);
+
+
         cursorContainer.appendChild(cursor);
+
+
+
     }
     cursor.style.left = `${data.x}px`;
     cursor.style.top = `${data.y}px`;
