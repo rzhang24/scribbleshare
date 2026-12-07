@@ -12,6 +12,20 @@
     <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
+
+    <div id="loginOverlay" class="login-overlay">
+    <div class="login-box">
+        <img src="scribbleshare.png" alt="ScribbleShare Logo" class="login-logo">
+        
+        <input type="text" id="usernameInput" placeholder="Enter your name" maxlength="15" autocomplete="off" autofocus>
+        
+        <button id="joinBtn" class="join-btn">Join Room</button>
+        <button id="privateRoomBtn" class="private-btn">Create Private Room</button>
+    </div>
+</div>
+
+
+
     <div id="toolbar">
         <img src="scribbleshare.png" id="appLogo" alt="ScribbleShare Logo">
         
