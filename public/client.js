@@ -12,8 +12,41 @@ if (!roomId) {
 socket.emit('join-room', roomId);
 
 // Prompt for username and send it to the server
-const myName = prompt("Welcome to ScribbleShare! Enter your name:") || "Anonymous";
-socket.emit('userJoin', myName);
+// UI Element Selectors
+const loginOverlay = document.getElementById('loginOverlay');
+const usernameInput = document.getElementById('usernameInput');
+const joinBtn = document.getElementById('joinBtn');
+const privateRoomBtn = document.getElementById('privateRoomBtn');
+
+// Function to handle joining the canvas
+function joinGame() {
+    const myName = usernameInput.value.trim() || "Anonymous";
+    
+    // Tell the server we joined
+    socket.emit('userJoin', myName);
+    
+    // Hide the login screen so the user can see and interact with the canvas
+    loginOverlay.style.display = 'none';
+}
+
+// Join when clicking the join button
+joinBtn.addEventListener('click', joinGame);
+
+// Join when pressing the Enter key inside the input field
+usernameInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        joinGame();
+    }
+});
+
+// Handle the "Create Private Room" button
+privateRoomBtn.addEventListener('click', () => {
+    // Generate a fresh room ID and reload the page into it
+    const newRoomId = Math.random().toString(36).substring(2, 9);
+    window.location.href = `?room=${newRoomId}`;
+});
+
+
 socket.on('countUpdate', (count) => {
     const userCountIcon = document.getElementById('userCount');
     userCountIcon.innerText = `${count} User${count !== 1 ? 's' : ''}`;
